@@ -1,0 +1,45 @@
+
+@startuml
+actor Candidat
+boundary "Interface Angular" as UI
+control "CandidatureController" as API
+control "CandidatureService" as Service
+database "MySQL" as DB
+
+Candidat -> UI : Consulter les offres
+UI -> API : GET /api/offres
+API -> DB : Rechercher offres publiées
+DB --> API : Liste des offres
+API --> UI : Afficher les offres
+
+Candidat -> UI : Sélectionner une offre
+Candidat -> UI : Cliquer sur Postuler
+UI -> API : POST /api/candidatures
+API -> Service : creerCandidature(données)
+
+Service -> DB : Vérifier statut et date limite de l'offre
+DB --> Service : Informations de l'offre
+
+alt Offre non disponible
+    Service --> API : Candidature impossible
+    API --> UI : HTTP 400
+    UI --> Candidat : Afficher erreur
+else Offre disponible
+    Service -> DB : Vérifier candidature existante
+    DB --> Service : Résultat
+
+    alt Candidature déjà existante
+        Service --> API : Doublon détecté
+        API --> UI : HTTP 409
+        UI --> Candidat : Déjà candidat
+    else Nouvelle candidature
+        Service -> DB : Enregistrer candidature
+        Service -> DB : Créer notification entreprise
+        DB --> Service : Confirmation
+        Service --> API : Candidature enregistrée
+        API --> UI : HTTP 201
+        UI --> Candidat : Confirmation
+    end
+end
+
+@enduml

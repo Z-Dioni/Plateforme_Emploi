@@ -1,0 +1,76 @@
+
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor Visiteur
+actor Candidat
+actor Entreprise
+actor Administrateur
+
+rectangle "Plateforme de mise en relation" {
+
+  usecase "Consulter les offres" as UC1
+  usecase "Consulter les détails d'une offre" as UC2
+  usecase "Créer un compte" as UC3
+  usecase "Se connecter" as UC4
+
+  usecase "Gérer son profil" as UC5
+  usecase "Gérer son CV" as UC6
+  usecase "Rechercher des offres" as UC7
+  usecase "Postuler à une offre" as UC8
+  usecase "Suivre ses candidatures" as UC9
+  usecase "Consulter les notifications" as UC10
+
+  usecase "Gérer le profil entreprise" as UC11
+  usecase "Soumettre une offre" as UC12
+  usecase "Gérer ses offres" as UC13
+  usecase "Rechercher des candidats" as UC14
+  usecase "Consulter les candidatures reçues" as UC15
+  usecase "Traiter les candidatures" as UC16
+
+  usecase "Gérer les utilisateurs" as UC17
+  usecase "Valider les entreprises" as UC18
+  usecase "Valider les offres" as UC19
+  usecase "Modérer les offres" as UC20
+  usecase "Gérer les catégories" as UC21
+  usecase "Consulter les statistiques" as UC22
+  usecase "Traiter les signalements" as UC23
+}
+
+Visiteur --> UC1
+Visiteur --> UC2
+Visiteur --> UC3
+Visiteur --> UC4
+
+Candidat --> UC4
+Candidat --> UC5
+Candidat --> UC6
+Candidat --> UC7
+Candidat --> UC8
+Candidat --> UC9
+Candidat --> UC10
+
+Entreprise --> UC4
+Entreprise --> UC11
+Entreprise --> UC12
+Entreprise --> UC13
+Entreprise --> UC14
+Entreprise --> UC15
+Entreprise --> UC16
+Entreprise --> UC10
+
+Administrateur --> UC4
+Administrateur --> UC17
+Administrateur --> UC18
+Administrateur --> UC19
+Administrateur --> UC20
+Administrateur --> UC21
+Administrateur --> UC22
+Administrateur --> UC23
+Administrateur --> UC10
+
+UC8 ..> UC7 : <<include>>
+UC12 ..> UC19 : validation obligatoire
+
+@enduml

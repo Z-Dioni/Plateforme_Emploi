@@ -1,0 +1,191 @@
+
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+abstract class Utilisateur {
+  - id : Long
+  - nom : String
+  - prenom : String
+  - email : String
+  - motDePasseHash : String
+  - statut : StatutCompte
+  - dateCreation : LocalDateTime
+  + seConnecter()
+  + seDeconnecter()
+  + modifierInformations()
+}
+
+class Candidat {
+  - telephone : String
+  - ville : String
+  - resume : String
+  - formation : String
+  - experiences : String
+  - competences : String
+  - langues : String
+  - domaineRecherche : String
+  - visibilite : Boolean
+  + creerProfil()
+  + modifierProfil()
+  + rechercherOffres()
+  + postuler()
+}
+
+class Entreprise {
+  - raisonSociale : String
+  - secteur : String
+  - adresse : String
+  - telephone : String
+  - description : String
+  - statutVerification : StatutVerification
+  + modifierProfil()
+  + creerOffre()
+  + modifierOffre()
+  + rechercherCandidats()
+  + traiterCandidature()
+}
+
+class Administrateur {
+  + validerEntreprise()
+  + validerOffre()
+  + refuserOffre()
+  + gererUtilisateurs()
+  + modererOffres()
+  + consulterStatistiques()
+}
+
+class CV {
+  - id : Long
+  - nomFichier : String
+  - cheminStockage : String
+  - typeFichier : String
+  - taille : Long
+  - dateDepot : LocalDateTime
+  + deposer()
+  + remplacer()
+  + supprimer()
+}
+
+class OffreEmploi {
+  - id : Long
+  - titre : String
+  - description : String
+  - missions : String
+  - competencesRequises : String
+  - niveauEtude : String
+  - experience : String
+  - lieu : String
+  - typeContrat : String
+  - datePublication : LocalDate
+  - dateLimite : LocalDate
+  - statut : StatutOffre
+  + creer()
+  + modifier()
+  + soumettre()
+  + valider()
+  + refuser()
+  + cloturer()
+}
+
+class Candidature {
+  - id : Long
+  - message : String
+  - statut : StatutCandidature
+  - dateCandidature : LocalDateTime
+  - noteInterne : String
+  + envoyer()
+  + modifierStatut()
+  + consulter()
+}
+
+class Notification {
+  - id : Long
+  - titre : String
+  - contenu : String
+  - dateCreation : LocalDateTime
+  - estLue : Boolean
+  + creer()
+  + marquerCommeLue()
+}
+
+class Categorie {
+  - id : Long
+  - nom : String
+  - description : String
+  + ajouter()
+  + modifier()
+  + supprimer()
+}
+
+class Signalement {
+  - id : Long
+  - motif : String
+  - description : String
+  - dateCreation : LocalDateTime
+  - statut : String
+  + creer()
+  + traiter()
+}
+
+enum StatutCompte {
+  ACTIF
+  SUSPENDU
+  DESACTIVE
+}
+
+enum StatutVerification {
+  EN_ATTENTE
+  VALIDE
+  REFUSE
+}
+
+enum StatutOffre {
+  BROUILLON
+  EN_ATTENTE
+  PUBLIEE
+  REFUSEE
+  SUSPENDUE
+  CLOTUREE
+  EXPIREE
+}
+
+enum StatutCandidature {
+  ENVOYEE
+  EN_EXAMEN
+  PRESELECTIONNEE
+  REFUSEE
+  RETENUE
+}
+
+Utilisateur <|-- Candidat
+Utilisateur <|-- Entreprise
+Utilisateur <|-- Administrateur
+
+Candidat "1" -- "0..*" CV : possède
+Entreprise "1" -- "0..*" OffreEmploi : publie
+
+Candidat "1" -- "0..*" Candidature : effectue
+OffreEmploi "1" -- "0..*" Candidature : reçoit
+
+CV "0..1" -- "0..*" Candidature : joint
+
+Categorie "1" -- "0..*" OffreEmploi : classe
+
+Utilisateur "1" -- "0..*" Notification : reçoit
+Utilisateur "1" -- "0..*" Signalement : crée
+
+Administrateur ..> OffreEmploi : valide / refuse
+Administrateur ..> Entreprise : vérifie
+
+note right of Entreprise
+  Un seul compte utilisateur
+  par entreprise.
+end note
+
+note bottom of CV
+  Les fichiers sont stockés
+  dans un espace privé.
+end note
+
+@enduml

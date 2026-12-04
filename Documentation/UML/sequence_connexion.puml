@@ -1,0 +1,43 @@
+
+@startuml
+actor Utilisateur
+boundary "Interface Angular" as UI
+control "AuthController" as API
+control "AuthService" as Service
+database "MySQL" as DB
+
+Utilisateur -> UI : Saisir email et mot de passe
+UI -> API : POST /api/auth/login
+API -> Service : authentifier(email, motDePasse)
+
+Service -> DB : Rechercher utilisateur
+DB --> Service : Informations du compte
+
+alt Compte inexistant
+    Service --> API : Identifiants invalides
+    API --> UI : HTTP 401
+    UI --> Utilisateur : Afficher erreur
+else Compte trouvé
+    Service -> Service : Vérifier mot de passe
+
+    alt Mot de passe incorrect
+        Service --> API : Identifiants invalides
+        API --> UI : HTTP 401
+        UI --> Utilisateur : Afficher erreur
+    else Mot de passe correct
+        Service -> Service : Vérifier statut du compte
+
+        alt Compte suspendu
+            Service --> API : Accès refusé
+            API --> UI : HTTP 403
+            UI --> Utilisateur : Compte suspendu
+        else Compte actif
+            Service -> Service : Générer jeton JWT
+            Service --> API : Jeton + rôle
+            API --> UI : HTTP 200
+            UI --> Utilisateur : Accéder au tableau de bord
+        end
+    end
+end
+
+@enduml

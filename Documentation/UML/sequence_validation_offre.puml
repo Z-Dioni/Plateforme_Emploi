@@ -1,0 +1,44 @@
+
+@startuml
+actor Entreprise
+actor Administrateur
+boundary "Interface Angular" as UI
+control "OffreController" as API
+control "OffreService" as Service
+database "MySQL" as DB
+
+Entreprise -> UI : Créer une offre
+UI -> API : POST /api/offres
+API -> Service : creerOffre(données)
+
+Service -> DB : Enregistrer offre
+note right of DB
+  Statut : EN_ATTENTE
+end note
+Service -> DB : Créer notification administrateur
+DB --> Service : Confirmation
+Service --> API : Offre soumise
+API --> UI : HTTP 201
+UI --> Entreprise : Offre en attente
+
+Administrateur -> UI : Consulter les offres en attente
+UI -> API : GET /api/admin/offres/en-attente
+API -> Service : listerOffresEnAttente()
+Service -> DB : Rechercher les offres
+DB --> Service : Liste des offres
+Service --> API : Résultats
+API --> UI : Afficher les offres
+
+Administrateur -> UI : Valider ou refuser l'offre
+UI -> API : PATCH /api/admin/offres/{id}/decision
+API -> Service : traiterOffre(id, décision)
+
+Service -> DB : Modifier statut de l'offre
+Service -> DB : Créer notification entreprise
+DB --> Service : Confirmation
+
+Service --> API : Décision enregistrée
+API --> UI : HTTP 200
+UI --> Administrateur : Confirmation
+
+@enduml

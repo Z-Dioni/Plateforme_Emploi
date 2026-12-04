@@ -1,0 +1,33 @@
+
+@startuml
+actor Candidat
+boundary "Interface Angular" as UI
+control "AuthController" as API
+control "AuthService" as Service
+database "MySQL" as DB
+
+Candidat -> UI : Ouvrir inscription
+UI --> Candidat : Afficher formulaire
+
+Candidat -> UI : Saisir ses informations
+UI -> API : POST /api/auth/register
+API -> Service : inscrireCandidat(données)
+
+Service -> DB : Vérifier l'existence de l'email
+DB --> Service : Résultat
+
+alt Email déjà utilisé
+    Service --> API : Erreur email existant
+    API --> UI : HTTP 409
+    UI --> Candidat : Afficher erreur
+else Email disponible
+    Service -> Service : Hacher le mot de passe
+    Service -> DB : Enregistrer utilisateur
+    Service -> DB : Créer profil candidat
+    DB --> Service : Confirmation
+    Service --> API : Inscription réussie
+    API --> UI : HTTP 201
+    UI --> Candidat : Compte créé
+end
+
+@enduml
