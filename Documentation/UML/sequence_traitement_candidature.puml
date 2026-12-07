@@ -1,40 +1,27 @@
 
 @startuml
+
 actor Entreprise
+participant Plateforme
 actor Candidat
-boundary "Interface Angular" as UI
-control "CandidatureController" as API
-control "CandidatureService" as Service
-database "MySQL" as DB
 
-Entreprise -> UI : Consulter ses candidatures
-UI -> API : GET /api/entreprise/candidatures
-API -> Service : listerCandidatures(entrepriseId)
-Service -> DB : Rechercher candidatures des offres de l'entreprise
-DB --> Service : Liste des candidatures
-Service --> API : Résultats
-API --> UI : Afficher candidatures
+Entreprise -> Plateforme : Se connecter
+Plateforme --> Entreprise : Afficher l'espace entreprise
 
-Entreprise -> UI : Sélectionner une candidature
-Entreprise -> UI : Modifier le statut
-UI -> API : PATCH /api/candidatures/{id}/statut
-API -> Service : modifierStatut(id, statut)
+Entreprise -> Plateforme : Consulter ses offres
+Plateforme --> Entreprise : Afficher ses offres
 
-Service -> DB : Vérifier appartenance à l'entreprise
-DB --> Service : Résultat
+Entreprise -> Plateforme : Sélectionner une offre
+Plateforme --> Entreprise : Afficher les candidatures reçues
 
-alt Candidature autorisée
-    Service -> DB : Mettre à jour le statut
-    Service -> DB : Créer notification candidat
-    DB --> Service : Confirmation
-    Service --> API : Mise à jour réussie
-    API --> UI : HTTP 200
-    UI --> Entreprise : Confirmation
-    Candidat -> UI : Consulter ses notifications
-    UI --> Candidat : Afficher nouveau statut
-else Accès non autorisé
-    Service --> API : Accès refusé
-    API --> UI : HTTP 403
-end
+Entreprise -> Plateforme : Sélectionner une candidature
+Plateforme --> Entreprise : Afficher les informations et le CV autorisés
+
+Entreprise -> Plateforme : Modifier le statut de la candidature
+Plateforme -> Plateforme : Enregistrer le nouveau statut
+Plateforme -> Plateforme : Créer une notification
+
+Plateforme --> Entreprise : Confirmer la modification
+Plateforme --> Candidat : Informer du changement de statut
 
 @enduml

@@ -1,0 +1,28 @@
+
+@startuml
+
+actor Entreprise
+participant Plateforme
+
+Entreprise -> Plateforme : Se connecter
+Plateforme --> Entreprise : Afficher l'espace entreprise
+
+Entreprise -> Plateforme : Ouvrir la recherche de candidats
+Plateforme --> Entreprise : Afficher les critères de recherche
+
+Entreprise -> Plateforme : Saisir les critères
+Entreprise -> Plateforme : Lancer la recherche
+
+Plateforme -> Plateforme : Rechercher les profils visibles
+Plateforme --> Entreprise : Afficher les résultats
+
+Entreprise -> Plateforme : Sélectionner un profil
+Plateforme -> Plateforme : Vérifier les droits de visibilité
+
+alt Profil accessible
+  Plateforme --> Entreprise : Afficher le profil autorisé
+else Profil non accessible
+  Plateforme --> Entreprise : Refuser l'accès au profil
+end
+
+@enduml

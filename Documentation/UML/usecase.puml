@@ -1,41 +1,61 @@
 
 @startuml
 left to right direction
-skinparam packageStyle rectangle
 
 actor Visiteur
 actor Candidat
 actor Entreprise
 actor Administrateur
 
-rectangle "Plateforme de mise en relation" {
+rectangle "Plateforme de recrutement" {
 
-  usecase "Consulter les offres" as UC1
-  usecase "Consulter les détails d'une offre" as UC2
-  usecase "Créer un compte" as UC3
-  usecase "Se connecter" as UC4
+  package "Accès à la plateforme" {
+    usecase "Consulter les offres" as UC1
+    usecase "Consulter le détail d'une offre" as UC2
+    usecase "Créer un compte" as UC3
+    usecase "Se connecter" as UC4
+    usecase "Se déconnecter" as UC5
+    usecase "Réinitialiser le mot de passe" as UC6
+  }
 
-  usecase "Gérer son profil" as UC5
-  usecase "Gérer son CV" as UC6
-  usecase "Rechercher des offres" as UC7
-  usecase "Postuler à une offre" as UC8
-  usecase "Suivre ses candidatures" as UC9
-  usecase "Consulter les notifications" as UC10
+  package "Espace candidat" {
+    usecase "Gérer son profil" as UC7
+    usecase "Gérer son CV" as UC8
+    usecase "Rechercher des offres" as UC9
+    usecase "Postuler à une offre" as UC10
+    usecase "Vérifier la disponibilité\nde l'offre" as UC11
+    usecase "Ajouter un message\nde motivation" as UC12
+    usecase "Suivre ses candidatures" as UC13
+    usecase "Gérer la visibilité\ndu profil" as UC14
+    usecase "Fermer son compte" as UC15
+  }
 
-  usecase "Gérer le profil entreprise" as UC11
-  usecase "Soumettre une offre" as UC12
-  usecase "Gérer ses offres" as UC13
-  usecase "Rechercher des candidats" as UC14
-  usecase "Consulter les candidatures reçues" as UC15
-  usecase "Traiter les candidatures" as UC16
+  package "Espace entreprise" {
+    usecase "Gérer le profil entreprise" as UC16
+    usecase "Soumettre une offre" as UC17
+    usecase "Gérer ses offres" as UC18
+    usecase "Rechercher des candidats" as UC19
+    usecase "Consulter les profils visibles" as UC20
+    usecase "Consulter les candidatures" as UC21
+    usecase "Modifier le statut\nd'une candidature" as UC22
+    usecase "Ajouter une note interne" as UC23
+  }
 
-  usecase "Gérer les utilisateurs" as UC17
-  usecase "Valider les entreprises" as UC18
-  usecase "Valider les offres" as UC19
-  usecase "Modérer les offres" as UC20
-  usecase "Gérer les catégories" as UC21
-  usecase "Consulter les statistiques" as UC22
-  usecase "Traiter les signalements" as UC23
+  package "Administration" {
+    usecase "Gérer les utilisateurs" as UC24
+    usecase "Vérifier les entreprises" as UC25
+    usecase "Valider ou refuser\nune offre" as UC26
+    usecase "Gérer les catégories" as UC27
+    usecase "Traiter les signalements" as UC28
+    usecase "Consulter les statistiques" as UC29
+    usecase "Consulter les journaux\nd'activité" as UC30
+    usecase "Gérer les demandes\nliées aux données personnelles" as UC31
+  }
+
+  package "Fonctionnalités complémentaires" {
+    usecase "Recevoir des notifications" as UC32
+    usecase "Signaler une offre" as UC33
+  }
 }
 
 Visiteur --> UC1
@@ -43,6 +63,7 @@ Visiteur --> UC2
 Visiteur --> UC3
 Visiteur --> UC4
 
+Candidat --> UC3
 Candidat --> UC4
 Candidat --> UC5
 Candidat --> UC6
@@ -50,27 +71,42 @@ Candidat --> UC7
 Candidat --> UC8
 Candidat --> UC9
 Candidat --> UC10
+Candidat --> UC13
+Candidat --> UC14
+Candidat --> UC15
+Candidat --> UC32
+Candidat --> UC33
 
+Entreprise --> UC3
 Entreprise --> UC4
-Entreprise --> UC11
-Entreprise --> UC12
-Entreprise --> UC13
-Entreprise --> UC14
-Entreprise --> UC15
+Entreprise --> UC5
+Entreprise --> UC6
 Entreprise --> UC16
-Entreprise --> UC10
+Entreprise --> UC17
+Entreprise --> UC18
+Entreprise --> UC19
+Entreprise --> UC20
+Entreprise --> UC21
+Entreprise --> UC22
+Entreprise --> UC23
+Entreprise --> UC32
+Entreprise --> UC33
 
-Administrateur --> UC4
-Administrateur --> UC17
-Administrateur --> UC18
-Administrateur --> UC19
-Administrateur --> UC20
-Administrateur --> UC21
-Administrateur --> UC22
-Administrateur --> UC23
-Administrateur --> UC10
+Administrateur --> UC24
+Administrateur --> UC25
+Administrateur --> UC26
+Administrateur --> UC27
+Administrateur --> UC28
+Administrateur --> UC29
+Administrateur --> UC30
+Administrateur --> UC31
+Administrateur --> UC32
 
-UC8 ..> UC7 : <<include>>
-UC12 ..> UC19 : validation obligatoire
+UC10 ..> UC11 : <<include>>
+UC12 ..> UC10 : <<extend>>
+UC20 ..> UC19 : <<extend>>
+UC22 ..> UC21 : <<extend>>
+UC23 ..> UC21 : <<extend>>
+UC33 ..> UC1 : <<extend>>
 
 @enduml
